@@ -15,6 +15,7 @@ interface ReservationSectionProps {
     ctaText2?: string;
     ctaLink2?: string;
     image?: string;
+    imageAlt?: string;
   };
 }
 
@@ -30,14 +31,14 @@ export const ReservationSection = ({ data }: ReservationSectionProps) => {
   const ctaLink1 = data?.ctaLink1 || "https://www.opentable.co.uk/r/the-seven-stars-at-marsh-baldon-reservations-oxford?restref=459243&lang=en-GB&ot_source=Restaurant%20website";
   const ctaText2 = data?.ctaText2 || "01865 343337";
   const ctaLink2 = data?.ctaLink2 || "tel:01865343337";
-  const image = data?.image || "/Christmas/hero-fireplace.jpg";
+  const image = data?.image || "https://res.cloudinary.com/mbip34n2/image/upload/v1796120248/seven_star/1796120242914-christmas-hero-fireplace.webp";
 
   return (
     <section className="reveal-section relative overflow-hidden">
       <div className="relative h-[480px] lg:h-[600px]">
         <Image
           src={image}
-          alt="Fireside at The Seven Stars decorated for Christmas"
+          alt={data?.imageAlt || "Fireside at The Seven Stars decorated for Christmas"}
           fill
           className="object-cover"
         />

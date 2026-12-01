@@ -25,6 +25,34 @@ const getApiBaseUrl = () => {
   return process.env.NEXT_PUBLIC_CMS_API_URL || "";
 };
 
+/**
+ * Returns the CMS visibility of a page:
+ *  - "published" / "draft" when the CMS answers with the page,
+ *  - "missing" when the CMS explicitly says the page does not exist (404),
+ *  - null when the CMS could not be reached (network error / 5xx), so callers
+ *    can decide to fail open instead of hiding the page during an outage.
+ */
+export async function getPageVisibility(
+  slug: string,
+): Promise<"published" | "draft" | "missing" | null> {
+  try {
+    const baseUrl = getApiBaseUrl();
+    if (!baseUrl) return null;
+    const response = await fetch(`${baseUrl}/api/pages/${slug}`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 404) return "missing";
+    if (!response.ok) return null;
+    const json = await response.json();
+    if (!json.success || !json.data) return null;
+    return json.data.visibility === "published" ? "published" : "draft";
+  } catch (error) {
+    console.error(`Error fetching page visibility for ${slug}:`, error);
+    return null;
+  }
+}
+
 export async function getPageSEO(slug: string): Promise<PageSEO | null> {
   try {
     const baseUrl = getApiBaseUrl();

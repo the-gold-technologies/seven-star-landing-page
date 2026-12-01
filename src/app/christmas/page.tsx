@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import PageLoader from "@/components/layout/PageLoader";
 import Lenis from "lenis";
@@ -26,7 +26,6 @@ import { useCMSStore } from "@/store/useCMSStore";
 
 export default function ChristmasPage() {
   const { fetchPage, pages, isLoading } = useCMSStore();
-  const router = useRouter();
   const [loading, setLoading] = useState(true);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,15 +38,16 @@ export default function ChristmasPage() {
   }, [fetchPage]);
 
   const pageData = pages["christmas"] || {};
+  const sections = pageData.sections || {};
   const storeLoading = isLoading["christmas"] ?? true;
 
-  // // Visibility guard: if loaded and not published, redirect to 404
-  // // Note: notFound() only works in Server Components; use router.replace() in client components
-  // useEffect(() => {
-  //   if (!storeLoading && pageData.visibility !== "published") {
-  //     router.replace("/not-found");
-  //   }
-  // }, [storeLoading, pageData.visibility, router]);
+  // Visibility is enforced server-side in ./layout.tsx (real 404 for drafts).
+  // This client check only covers the short ISR window after an admin
+  // switches the page to Draft: the browser fetch above is always fresh.
+  const isDraft =
+    !storeLoading &&
+    typeof pageData.visibility === "string" &&
+    pageData.visibility !== "published";
 
   // Page loader timer — must stay above any conditional return (Rules of Hooks)
   useEffect(() => {
@@ -142,6 +142,11 @@ export default function ChristmasPage() {
     };
   }, [loading]);
 
+  // Must run after all hooks (Rules of Hooks).
+  if (isDraft) {
+    notFound();
+  }
+
   return (
     <div
       ref={containerRef}
@@ -153,22 +158,27 @@ export default function ChristmasPage() {
 
       <main id="main-content" tabIndex={-1}>
         {/* Fireside hero — title, subtext, book/menu CTAs */}
-        <HeroSection heroRef={heroRef} heroBgRef={heroBgRef} />
+        {/* Section keys match the CMS (static-pages/christmas). */}
+        <HeroSection
+          heroRef={heroRef}
+          heroBgRef={heroBgRef}
+          data={sections["ChristmasHero"]}
+        />
 
-        {/* "Christmas is Better Together" — intro copy + 3 feature cards */}
-        <IntroSection />
+        {/* "Christmas is Better Together" — intro copy */}
+        <IntroSection data={sections["ChristmasIntro"]} />
 
-        {/* "How Will You Celebrate?" — 3 image cards (lunch / parties / day) */}
-        <CelebrateSection />
+        {/* "How Will You Celebrate?" — occasion image cards */}
+        <CelebrateSection data={sections["ChristmasCelebrate"]} />
 
         {/* "Christmas Parties at Seven Stars" — image + list + voucher box */}
-        <PartiesSection />
+        <PartiesSection data={sections["ChristmasFeatures"]} />
 
         {/* "Christmas Looks Good at Seven Stars" — bento-style photo gallery */}
-        <GallerySection />
+        <GallerySection data={sections["ChristmasGallery"]} />
 
         {/* Final CTA — "This Christmas, make it one to remember" */}
-        <ReservationSection />
+        <ReservationSection data={sections["ChristmasReservation"]} />
       </main>
       <Footer />
     </div>

@@ -2,7 +2,39 @@
 
 import { useState } from "react";
 
-export default function HeroEnquiryForm() {
+const DEFAULT_ENQUIRY_OPTIONS = [
+  "Table Reservation",
+  "Christmas Party",
+  "Christmas Day",
+  "Boxing Day",
+  "New Year's Eve",
+  "General Enquiry",
+];
+
+interface HeroEnquiryFormProps {
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  successMessage?: string;
+  enquiryOptions?: string[];
+}
+
+export default function HeroEnquiryForm({
+  title,
+  subtitle,
+  buttonText,
+  successMessage,
+  enquiryOptions,
+}: HeroEnquiryFormProps = {}) {
+  const formTitle = title || "Book Your Table";
+  const formSubtitle = subtitle ?? "We aim to respond within 24 hours.";
+  const submitText = buttonText || "Send Enquiry";
+  const successText = successMessage || "Thank you! We'll be in touch shortly.";
+  const options =
+    Array.isArray(enquiryOptions) && enquiryOptions.filter(Boolean).length
+      ? enquiryOptions.filter(Boolean)
+      : DEFAULT_ENQUIRY_OPTIONS;
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -64,8 +96,8 @@ export default function HeroEnquiryForm() {
 
   return (
     <div className="backdrop-blur-md bg-black/30 border border-white/15 p-8 sm:p-10">
-      <h3 className="font-serif text-2xl text-[#FAF6EC]">Book Your Table</h3>
-      <p className="mt-1 text-sm text-[#FAF6EC]/60">We aim to respond within 24 hours.</p>
+      <h3 className="font-serif text-2xl text-[#FAF6EC]">{formTitle}</h3>
+      {formSubtitle && <p className="mt-1 text-sm text-[#FAF6EC]/60">{formSubtitle}</p>}
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-6">
         {/* Name */}
@@ -125,24 +157,11 @@ export default function HeroEnquiryForm() {
               <option value="" disabled className="text-neutral-800">
                 Enquiry type
               </option>
-              <option value="Table Reservation" className="text-neutral-800">
-                Table Reservation
-              </option>
-              <option value="Christmas Party" className="text-neutral-800">
-                Christmas Party
-              </option>
-              <option value="Christmas Day" className="text-neutral-800">
-                Christmas Day
-              </option>
-              <option value="Boxing Day" className="text-neutral-800">
-                Boxing Day
-              </option>
-              <option value="New Year's Eve" className="text-neutral-800">
-                New Year&apos;s Eve
-              </option>
-              <option value="General Enquiry" className="text-neutral-800">
-                General Enquiry
-              </option>
+              {options.map((option) => (
+                <option key={option} value={option} className="text-neutral-800">
+                  {option}
+                </option>
+              ))}
             </select>
             <label
               htmlFor="hero-enquiry-subject"
@@ -201,7 +220,7 @@ export default function HeroEnquiryForm() {
         <div id="hero-enquiry-status" role="status" aria-live="polite">
           {submitStatus === "success" && (
             <p className="text-emerald-400 text-sm font-semibold">
-              ✓ Thank you! We&apos;ll be in touch shortly.
+              ✓ {successText}
             </p>
           )}
           {submitStatus === "error" && (
@@ -214,7 +233,7 @@ export default function HeroEnquiryForm() {
           disabled={isSubmitting}
           className="w-full px-8 py-4 bg-[#C9A66B] hover:bg-[#DAB77E] text-[#0E2A1E] uppercase tracking-[0.2em] text-xs font-bold transition-colors disabled:opacity-50"
         >
-          {isSubmitting ? "Submitting..." : "Send Enquiry"}
+          {isSubmitting ? "Submitting..." : submitText}
         </button>
       </form>
     </div>

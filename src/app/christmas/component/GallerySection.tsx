@@ -6,8 +6,18 @@ import Image from "next/image";
 interface GalleryImage {
   image?: string;
   alt?: string;
+  /** Tile size chosen in the CMS. */
+  size?: "standard" | "large" | "wide";
+  /** Raw grid classes (used by the built-in defaults). */
   span?: string;
 }
+
+// Full class strings so Tailwind keeps them in the build.
+const SIZE_CLASSES: Record<string, string> = {
+  standard: "",
+  large: "col-span-2 row-span-2",
+  wide: "col-span-2 lg:col-span-2",
+};
 
 interface GallerySectionProps {
   data?: {
@@ -25,18 +35,18 @@ export const GallerySection = ({ data }: GallerySectionProps) => {
 
   const defaultImages: GalleryImage[] = [
     {
-      image: "/Christmas/partyPub.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120191/seven_star/1796120187288-christmas-partyPub.webp",
       alt: "The pub interior glowing on a frosty winter evening",
       span: "col-span-2 row-span-2",
     },
-    { image: "/Christmas/Christamas3.jpg", alt: "Chrismas celebration beer on the table" },
-    { image: "/Christmas/Christmas-party-new.jpg", alt: "Christmas party table" },
-    { image: "/Christmas/chrismasCelebration.jpg", alt: "Mulled wine with orange and cinnamon on the bar" },
-    { image: "/Christmas/ChristmasDay.jpg", alt: "Christmas Day table setting with candles and a decorated tree" },
-    { image: "/Christmas/FirePlace.jpg", alt: "The fireside snug decorated for Christmas" },
-    { image: "/Christmas/ChrismasBeer.jpg", alt: "Christmas lunch table" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120193/seven_star/1796120188817-christmas-Christamas3.webp", alt: "Chrismas celebration beer on the table" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120194/seven_star/1796120190359-christmas-Christmas-party-new.webp", alt: "Christmas party table" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120195/seven_star/1796120191574-christmas-chrismasCelebration.webp", alt: "Mulled wine with orange and cinnamon on the bar" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120197/seven_star/1796120192812-christmas-ChristmasDay.webp", alt: "Christmas Day table setting with candles and a decorated tree" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120198/seven_star/1796120194351-christmas-FirePlace.webp", alt: "The fireside snug decorated for Christmas" },
+    { image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120199/seven_star/1796120195468-christmas-ChrismasBeer.webp", alt: "Christmas lunch table" },
     {
-      image: "/Christmas/party-pub.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120201/seven_star/1796120197207-christmas-party-pub.webp",
       alt: "Friends toasting at a Christmas party in the pub",
       span: "col-span-2 lg:col-span-2",
     },
@@ -61,10 +71,12 @@ export const GallerySection = ({ data }: GallerySectionProps) => {
           {images.map((g, i) => (
             <figure
               key={i}
-              className={`group relative overflow-hidden ${g.span || ""}`}
+              className={`group relative overflow-hidden ${
+                g.size ? SIZE_CLASSES[g.size] ?? "" : g.span || ""
+              }`}
             >
               <Image
-                src={g.image || "/Christmas/hero-fireplace.jpg"}
+                src={g.image || "https://res.cloudinary.com/mbip34n2/image/upload/v1796120248/seven_star/1796120242914-christmas-hero-fireplace.webp"}
                 alt={g.alt || "Seven Stars Christmas"}
                 fill
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"

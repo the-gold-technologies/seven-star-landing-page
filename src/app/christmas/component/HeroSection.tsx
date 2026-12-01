@@ -12,7 +12,6 @@ interface HeroSectionProps {
     tagline?: string;
     headingPart1?: string;
     headingItalicHighlight?: string;
-    headingPart2?: string;
     description?: string;
     descriptionSecondary?: string;
     ctaText1?: string;
@@ -20,7 +19,13 @@ interface HeroSectionProps {
     ctaText2?: string;
     ctaLink2?: string;
     backgroundImage?: string;
+    backgroundImageAlt?: string;
     headingTag?: string;
+    formTitle?: string;
+    formSubtitle?: string;
+    formButtonText?: string;
+    formSuccessMessage?: string;
+    enquiryOptions?: string[];
   };
 }
 
@@ -31,7 +36,6 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
   const tagline = data?.tagline || "Festive Season · Marsh Baldon, Oxford";
   const headingPart1 = data?.headingPart1 || "Christmas at";
   const headingItalicHighlight = data?.headingItalicHighlight || "Seven Stars";
-  const headingPart2 = data?.headingPart2 || "";
   const description = data?.description !== undefined ? data.description : "Make this Christmas one to remember.";
   const descriptionSecondary =
     data?.descriptionSecondary !== undefined
@@ -41,7 +45,9 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
   const ctaLink1 = data?.ctaLink1 || "https://www.opentable.co.uk/r/the-seven-stars-at-marsh-baldon-reservations-oxford?restref=459243&lang=en-GB&ot_source=Restaurant%20website";
   const ctaText2 = data?.ctaText2 || "View Festive Menus";
   const ctaLink2 = data?.ctaLink2 || "/Christmas/ChristmasFestiveMenus.pdf";
-  const backgroundImage = data?.backgroundImage || "/Christmas/Christmas-hero-new-image.jpg";
+  const backgroundImage = data?.backgroundImage || "https://res.cloudinary.com/mbip34n2/image/upload/v1796120179/seven_star/1796120174684-christmas-Christmas-hero-new-image.webp";
+  const backgroundImageAlt =
+    data?.backgroundImageAlt || "Fireside seating decorated for Christmas in a countryside pub";
 
   return (
     <section
@@ -52,7 +58,7 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
       <div ref={heroBgRef} className="absolute inset-0 z-0">
         <Image
           src={backgroundImage}
-          alt="Fireside seating decorated for Christmas in a countryside pub"
+          alt={backgroundImageAlt}
           fill
           className="object-cover"
           priority
@@ -73,12 +79,6 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
             <HeadingTag className="christmas-hero-title mt-6 font-serif text-5xl leading-[0.98] text-[#FAF6EC] sm:text-7xl lg:text-8xl">
               {headingPart1}
               <span className="block italic text-[#E3CE9A]">{headingItalicHighlight}</span>
-              {headingPart2 && (
-                <>
-                  <br />
-                  {headingPart2}
-                </>
-              )}
             </HeadingTag>
 
             {description && (
@@ -115,7 +115,13 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
 
           {/* Right: Enquiry form */}
           <div className="lg:col-span-5">
-            <HeroEnquiryForm />
+            <HeroEnquiryForm
+              title={data?.formTitle}
+              subtitle={data?.formSubtitle}
+              buttonText={data?.formButtonText}
+              successMessage={data?.formSuccessMessage}
+              enquiryOptions={data?.enquiryOptions}
+            />
           </div>
         </div>
       </div>

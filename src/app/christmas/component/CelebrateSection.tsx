@@ -30,7 +30,7 @@ export const CelebrateSection = ({ data }: CelebrateSectionProps) => {
 
   const defaultCards: CelebrateCard[] = [
     {
-      image: "/Christmas/Party.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120182/seven_star/1796120177493-christmas-Party.webp",
       alt: "Friends raising a toast at a Christmas party in the pub",
       title: "Christmas Festive",
       text: "Special seating arrangements for families and group bookings, plus elegant options for private and corporate celebrations.",
@@ -38,7 +38,7 @@ export const CelebrateSection = ({ data }: CelebrateSectionProps) => {
       label: "Christmas Festive Menu",
     },
     {
-      image: "/Christmas/merrychristmas.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120184/seven_star/1796120179693-christmas-merrychristmas.webp",
       alt: "Christmas Day table setting with candles and a decorated tree",
       title: "Christmas Day",
       text: "Christmas Day at Seven Stars: candlelight, a warm room, and a menu made for the one day of the year that deserves it.",
@@ -46,7 +46,7 @@ export const CelebrateSection = ({ data }: CelebrateSectionProps) => {
       label: "Christmas Day Menu",
     },
     {
-      image: "/Christmas/BoxingDay.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120185/seven_star/1796120181347-christmas-BoxingDay.webp",
       alt: "A relaxed Boxing Day spread at the pub",
       title: "Boxing Day",
       text: "Wind down the day after with a relaxed pub lunch, local ales and a fireside seat for the family.",
@@ -54,7 +54,7 @@ export const CelebrateSection = ({ data }: CelebrateSectionProps) => {
       label: "Coming Soon",
     },
     {
-      image: "/Christmas/NewYearEve.jpg",
+      image: "https://res.cloudinary.com/mbip34n2/image/upload/v1796120188/seven_star/1796120183810-christmas-NewYearEve.webp",
       alt: "Friends celebrating New Year's Eve at the pub",
       title: "New Year's Eve",
       text: "See in the New Year with us — good drinks, good company and a toast at midnight.",

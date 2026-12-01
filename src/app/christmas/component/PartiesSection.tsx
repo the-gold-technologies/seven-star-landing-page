@@ -11,6 +11,7 @@ interface PartiesSectionProps {
     headingHighlight?: string;
     features?: string[];
     image?: string;
+    imageAlt?: string;
     voucherTag?: string;
     voucherHeading?: string;
     voucherHighlight?: string;
@@ -32,7 +33,7 @@ export const PartiesSection = ({ data }: PartiesSectionProps) => {
         "Elegant options for private celebrations and large corporate or friend gatherings.",
         "Book before the end of October to secure a £20 voucher reward.",
       ];
-  const image = data?.image || "/Christmas/ChristmasParty.jpg";
+  const image = data?.image || "https://res.cloudinary.com/mbip34n2/image/upload/v1796120190/seven_star/1796120185721-christmas-ChristmasParty.webp";
 
   const voucherTag = data?.voucherTag || "Early Booking Reward";
   const voucherHeading = data?.voucherHeading || "Secure a";
@@ -50,7 +51,7 @@ export const PartiesSection = ({ data }: PartiesSectionProps) => {
         <figure className="relative h-[320px] sm:h-[420px] lg:h-[500px]">
           <Image
             src={image}
-            alt="A Christmas party underway at a candlelit country pub"
+            alt={data?.imageAlt || "A Christmas party underway at a candlelit country pub"}
             fill
             className="object-cover shadow-2xl"
           />
