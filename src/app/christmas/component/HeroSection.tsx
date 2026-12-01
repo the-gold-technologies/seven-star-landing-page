@@ -40,7 +40,7 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
   const ctaText1 = data?.ctaText1 || "Book Your Christmas Table";
   const ctaLink1 = data?.ctaLink1 || "https://www.opentable.co.uk/r/the-seven-stars-at-marsh-baldon-reservations-oxford?restref=459243&lang=en-GB&ot_source=Restaurant%20website";
   const ctaText2 = data?.ctaText2 || "View Festive Menus";
-  const ctaLink2 = data?.ctaLink2 || "/Christmas/ChristmasMenusFinal.pdf";
+  const ctaLink2 = data?.ctaLink2 || "/Christmas/ChristmasFestiveMenus.pdf";
   const backgroundImage = data?.backgroundImage || "/Christmas/Christmas-hero-new-image.jpg";
 
   return (
@@ -104,6 +104,8 @@ export const HeroSection = ({ heroRef, heroBgRef, data }: HeroSectionProps) => {
               </a>
               <a
                 href={ctaLink2}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-4 border border-[#FAF6EC]/60 text-[#FAF6EC] hover:bg-white/10 uppercase tracking-[0.2em] text-xs font-bold transition-colors text-center"
               >
                 {ctaText2}
